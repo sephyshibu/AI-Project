@@ -3,9 +3,7 @@ import { useDispatch } from "react-redux";
 import { loginuser } from '../features/UserSlice';
 import { addtoken } from "../features/TokenSlice";
 import { useNavigate } from "react-router";
-import { GoogleOAuthProvider,GoogleLogin ,type CredentialResponse} from "@react-oauth/google";
 import { gapi } from "gapi-script";
-import { jwtDecode } from "jwt-decode";
 import axiosInstance from "../axios/axios";
 
 interface LoginForm{
@@ -13,11 +11,7 @@ interface LoginForm{
     password:string
 }
 
-interface GooglePayload{
-    email:string,
-    sub:string,
-    name:string
-}
+
 
 const Login:React.FC=()=>{
     const clientId="699319272981-124dj113d9a2aqbmo2s756u6152bher2.apps.googleusercontent.com"
@@ -57,36 +51,6 @@ const Login:React.FC=()=>{
            ( {...prev,[e.target.name]:e.target.value}))
 
     }
-
-    const handleGoogleLogin=async(credentialresponse:CredentialResponse)=>{
-        console.log("fdaa")
-        if(credentialresponse?.credential){
-            try {
-                console.log(credentialresponse);
-
-                const credential=jwtDecode<GooglePayload>(credentialresponse.credential)
-                console.log(credential)
-
-                const{email, sub, name}=credential
-
-                console.log(email)
-                const response=await axiosInstance.post('/googlelogin',{email,sub, name})
-                console.log(response?.data)
-                const userId=response.data.user._id
-                localStorage.setItem("userId",userId)
-                navigate('/videoupload');
-            } catch (err: any) {
-                if (err.response && err.response.data && err.response.data.message) {
-                  seterror(err.response.data.message); // Server's custom message
-                } else {
-                  seterror('Something went wrong. Please try again.');
-                }
-                
-              }
-        }
-
-    }
- 
 
     const handleSubmit=async(e:React.FormEvent)=>{
         e.preventDefault()

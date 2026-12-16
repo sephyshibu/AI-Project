@@ -1,22 +1,14 @@
-import React ,{useState,useEffect}from 'react';
-import {persistor} from '../app/store'
+import React from 'react';
 import { useNavigate } from 'react-router';
 
 import { logoutuser } from '../features/UserSlice';
 import { cleartoken } from '../features/TokenSlice';
 import { useDispatch } from 'react-redux';
 
-
-
-
 const Header: React.FC = () => {
-   const [unreadCounts, setUnreadCounts] = useState<{ bookingId: string; count: number; technicianName: string }[]>([]);
-
-    const [showDropdown, setShowDropdown] = useState(false);
     const userId=localStorage.getItem('userId')
     const navigate=useNavigate()
     const dispatch=useDispatch()
-   
     const handleLoginLogout=async()=>{
         if(userId){
             localStorage.removeItem('userId')

@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes,Route,Navigate } from 'react-router'
+import { Routes, Route } from 'react-router'
 
 import Login from '../components/Login'
 import VideoUI from '../components/VideoUI'

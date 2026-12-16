@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axiosInstanceadmin from "../../axios/adminaxios";
-import { Dialog, Transition } from "@headlessui/react";
+import { Dialog } from "@headlessui/react";
 import Header from "./Header";
 
 type Transcript = {
@@ -48,7 +48,7 @@ const AdminTranscriptDashboard: React.FC = () => {
     if (!selectedTranscript) return;
 
     try {
-      const res = await axiosInstanceadmin.patch(`/api/update-transcript/${selectedTranscript._id}`, {
+      await axiosInstanceadmin.patch(`/api/update-transcript/${selectedTranscript._id}`, {
         transcriptText: editedText,
       });
 

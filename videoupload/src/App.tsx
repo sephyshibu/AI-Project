@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes,Route,Navigate } from 'react-router'
+import { BrowserRouter as Router, Routes,Route } from 'react-router'
 import './App.css'
 import UserRouter from './Routes/userRoutes'
 import AdminRouter from './Routes/adminRoutes'

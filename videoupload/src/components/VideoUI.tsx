@@ -180,7 +180,7 @@ const VideoUI: React.FC = () => {
 
           {/* Right: Segments & Questions */}
            <div className="lg:w-1/2 w-full space-y-6">
-              {transcriptSegments.slice(0, visibleSegmentCount).map((segment, index) => (
+              {transcriptSegments.slice(0, visibleSegmentCount).map((_, index) => (
                 <div key={index} className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
                   <h3 className="text-md font-semibold text-blue-600 mb-2">
                     Segment {index + 1}
