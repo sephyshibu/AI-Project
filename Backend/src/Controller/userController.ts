@@ -23,7 +23,6 @@ export const login=async(req:Request,res:Response):Promise<void>=>{
         try {
           
             const{email,password}=req.body
-            console.log(req.body)
             if(!email){
                 res.status(400).json({message:"email is required"})
             }
@@ -40,7 +39,8 @@ export const login=async(req:Request,res:Response):Promise<void>=>{
             }
             const match=await bcrypt.compare(password,user.password||'');
             if(!match){
-                throw new Error("Invalid password")
+              res.status(400).json({message:"Invalid password"})
+            return
             }
             const accesstoken=jwt.sign({email:user.email},process.env.JWT_SECRET!, { expiresIn: "15m" });
             const refreshtoken=jwt.sign({email: user.email }, process.env.JWT_REFRESH_SECRET!, { expiresIn: "7d" });
@@ -53,7 +53,7 @@ export const login=async(req:Request,res:Response):Promise<void>=>{
 
             res.status(200).json({
                 message: "Login Success",
-                user,
+               user: { _id: user._id, name: user.name, email: user.email },
                 token: accesstoken,
                 });
             } catch (err: any) {
@@ -66,7 +66,6 @@ export const login=async(req:Request,res:Response):Promise<void>=>{
 
 export const signup=async(req:Request,res:Response):Promise<void>=>{
     const{email,name,password,phone}=req.body
-    console.log("signnup", req.body)
     try {
         if(!email || !password || !name){
             res.status(400).json({message:"missing fields  value"})
